@@ -1,12 +1,12 @@
 {
-  "fetched_at": "2026-12-05T16:02:30.919318Z",
+  "fetched_at": "2026-12-06T16:02:13.932306Z",
   "source": "Lubbock County Clerk (Tyler Technologies EagleWeb)",
   "date_range": {
-    "start": "2026-11-28",
-    "end": "2026-12-05"
+    "start": "2026-11-29",
+    "end": "2026-12-06"
   },
   "total": 57,
-  "with_address": 18,
+  "with_address": 17,
   "records": [
     {
       "description": "MECHANICS LIEN",
@@ -31,36 +31,6 @@
       "mail_zip": "79329-1277",
       "owner_name": "IDALOU CITY OF",
       "lienholder": "GRASP AND PASS LLC",
-      "score": 60,
-      "flags": [
-        "Mechanic lien",
-        "LLC / corp owner",
-        "New this week"
-      ]
-    },
-    {
-      "description": "MECHANICS LIEN",
-      "doc_num": "Recording Date12/04/2026 04:20:17 PM",
-      "filed": "2026-12-04",
-      "party_one": "",
-      "party_two": "",
-      "node": "DOC305S67",
-      "doc_type": "LNMECH",
-      "cat": "lien",
-      "cat_label": "Mechanic Lien",
-      "clerk_url": "https://erecord.lubbockcounty.gov/recorder/eagleweb/viewDoc.jsp?node=DOC305S67",
-      "owner": "BETENBOUGH HOMES, LLC",
-      "grantee": "ORTEGA ANDREW TORRES",
-      "prop_address": "6517 82ND ST",
-      "prop_city": "LUBBOCK",
-      "prop_state": "TX",
-      "prop_zip": "79424",
-      "mail_address": "6305 82ND ST",
-      "mail_city": "LUBBOCK",
-      "mail_state": "TX",
-      "mail_zip": "79424-3681",
-      "owner_name": "ORTEGA ANDREW TORRES",
-      "lienholder": "BETENBOUGH HOMES, LLC",
       "score": 60,
       "flags": [
         "Mechanic lien",
@@ -361,6 +331,36 @@
       "mail_zip": "",
       "owner_name": "FORTILINE - LUBBOCK",
       "lienholder": "MAMMA DS LLC",
+      "score": 55,
+      "flags": [
+        "Mechanic lien",
+        "LLC / corp owner",
+        "New this week"
+      ]
+    },
+    {
+      "description": "MECHANICS LIEN",
+      "doc_num": "Recording Date12/04/2026 04:20:17 PM",
+      "filed": "2026-12-04",
+      "party_one": "",
+      "party_two": "",
+      "node": "DOC305S67",
+      "doc_type": "LNMECH",
+      "cat": "lien",
+      "cat_label": "Mechanic Lien",
+      "clerk_url": "https://erecord.lubbockcounty.gov/recorder/eagleweb/viewDoc.jsp?node=DOC305S67",
+      "owner": "BETENBOUGH HOMES, LLC",
+      "grantee": "ORTEGA ANDREW TORRES",
+      "prop_address": "",
+      "prop_city": "",
+      "prop_state": "",
+      "prop_zip": "",
+      "mail_address": "",
+      "mail_city": "",
+      "mail_state": "",
+      "mail_zip": "",
+      "owner_name": "ORTEGA ANDREW TORRES",
+      "lienholder": "BETENBOUGH HOMES, LLC",
       "score": 55,
       "flags": [
         "Mechanic lien",
