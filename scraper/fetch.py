@@ -300,7 +300,14 @@ def match_lead_type(description, grantor="", grantee=""):
             # This is true regardless of whether the lender is a bank or an individual.
             if keyword == "POSTING":
                 grantee_upper = grantee.upper()
-                if "PUBLIC" not in grantee_upper:
+                # Parties are visible on the results row only on the OLD portal layout.
+                # Since the mid-2026 EagleWeb redesign, distress docs reach us with an empty
+                # party_two, and this check ran against "" -> "PUBLIC" never found -> every
+                # trustee-sale notice was discarded (zero NOFC from Jul 10 on, while the
+                # workflow kept reporting success). When parties are blank we cannot judge
+                # here, so let it through as TENTATIVE; main() verifies the grantee list on
+                # the detail page (see grantee_all) and drops it there if PUBLIC is absent.
+                if grantee_upper and "PUBLIC" not in grantee_upper:
                     return None
             return LEAD_KEYWORDS[keyword]
     return None
@@ -360,6 +367,14 @@ def parse_detail(html, node, url):
         m = re.search(r"Grantee\s*\n\s*([A-Z][A-Z ,.'&\-]{2,60})", full)
         if m:
             data["grantee"] = m.group(1).strip()
+    # Full grantee list. The table loop above keeps only the first name, but a Texas
+    # trustee-sale notice lists the borrowers and then the literal grantee "PUBLIC":
+    #   Grantee / SNEAD BENJAMIN / ELLIS BONNIE / PUBLIC / Legal ...
+    gm = re.search(r"Grantee\s*\n(.*?)\n\s*Legal\b", full, re.S)
+    if gm:
+        names = [ln.strip() for ln in gm.group(1).split("\n") if ln.strip()]
+        if names:
+            data["grantee_all"] = names
     if "filed" not in data:
         m = re.search(r"Recording Date\s*\n\s*(\d{2}/\d{2}/\d{4})", full)
         if m:
@@ -650,6 +665,10 @@ def main():
             for row in rows:
                 dt = match_lead_type(row["description"], row.get("party_one",""), row.get("party_two",""))
                 if dt:
+                    row["_check_public"] = (
+                        "POSTING" in row["description"].upper()
+                        and not (row.get("party_two") or "").strip()
+                    )
                     row["doc_type"]  = dt
                     row["cat"]       = LEAD_TYPES[dt]["cat"]
                     row["cat_label"] = LEAD_TYPES[dt]["label"]
@@ -682,11 +701,25 @@ def main():
     log.info(f"Scanned {total_seen} rows total, {len(matched_rows)} matches (deduplicated)")
 
     enriched = []
+    nofc_confirmed = 0
     for i, row in enumerate(matched_rows):
         log.info(f"Detail {i+1}/{len(matched_rows)}: {row.get('node')}")
         try:
             detail = fetch_detail(session, row["node"]) if row.get("node") else {}
+            if row.get("_check_public"):
+                gall = [g.upper().strip() for g in (detail.get("grantee_all") or [])]
+                if not any(g in ("PUBLIC", "THE PUBLIC") for g in gall):
+                    # An empty grantee list means the clerk has not finished indexing the document
+                    # ("This document is being processed"). It is NOT a verdict. The daily 7-day
+                    # window re-lists it once complete, so skipping it now loses nothing.
+                    reason = ("clerk still processing this document; will be picked up on a later run"
+                              if not gall else "no PUBLIC grantee (not a trustee sale)")
+                    log.warning(f"  DROP POSTING {row.get('node')}: {reason}")
+                    continue
+                nofc_confirmed += 1
             rec = {**row, **detail}
+            rec.pop("_check_public", None)
+            rec.pop("grantee_all", None)
             for k in ("prop_address","prop_city","prop_state","prop_zip",
                       "mail_address","mail_city","mail_state","mail_zip"):
                 rec.setdefault(k, "")
@@ -785,6 +818,12 @@ def main():
     enriched.sort(key=lambda x: x.get("score",0), reverse=True)
     with_address = sum(1 for r in enriched if r.get("prop_address"))
     log.info(f"Final: {len(enriched)} records, {with_address} with address")
+    nofc_total = sum(1 for r in enriched if r.get("doc_type") == "NOFC")
+    log.info(f"Trustee-sale notices (NOFC) this run: {nofc_total} "
+             f"({nofc_confirmed} confirmed via detail-page PUBLIC grantee)")
+    if nofc_total == 0:
+        log.warning("ZERO foreclosure notices this run. A real county files these weekly; "
+                    "if this repeats the portal layout changed again.")
 
     payload = {
         "fetched_at":   datetime.utcnow().isoformat() + "Z",
