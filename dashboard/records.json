@@ -1,12 +1,12 @@
 {
-  "fetched_at": "2026-12-19T12:55:08.610300Z",
+  "fetched_at": "2026-12-20T12:58:41.523425Z",
   "source": "Lubbock County Clerk (Tyler Technologies EagleWeb)",
   "date_range": {
-    "start": "2026-12-12",
-    "end": "2026-12-19"
+    "start": "2026-12-13",
+    "end": "2026-12-20"
   },
   "total": 63,
-  "with_address": 11,
+  "with_address": 9,
   "records": [
     {
       "description": "ABSTRACT OF JUDGMENT",
@@ -64,36 +64,6 @@
       "score": 60,
       "flags": [
         "Pre-foreclosure",
-        "LLC / corp owner",
-        "New this week"
-      ]
-    },
-    {
-      "description": "MECHANICS LIEN",
-      "doc_num": "Recording Date12/18/2026 03:35:40 PM",
-      "filed": "2026-12-18",
-      "party_one": "",
-      "party_two": "",
-      "node": "DOC308S597",
-      "doc_type": "LNMECH",
-      "cat": "lien",
-      "cat_label": "Mechanic Lien",
-      "clerk_url": "https://erecord.lubbockcounty.gov/recorder/eagleweb/viewDoc.jsp?node=DOC308S597",
-      "owner": "BETENBOUGH HOMES, LLC",
-      "grantee": "HAGOOD BALIE J",
-      "prop_address": "6517 82ND ST",
-      "prop_city": "LUBBOCK",
-      "prop_state": "TX",
-      "prop_zip": "79424",
-      "mail_address": "6305 82ND ST",
-      "mail_city": "LUBBOCK",
-      "mail_state": "TX",
-      "mail_zip": "79424-3681",
-      "owner_name": "HAGOOD BALIE J",
-      "lienholder": "BETENBOUGH HOMES, LLC",
-      "score": 60,
-      "flags": [
-        "Mechanic lien",
         "LLC / corp owner",
         "New this week"
       ]
@@ -580,6 +550,36 @@
     },
     {
       "description": "MECHANICS LIEN",
+      "doc_num": "Recording Date12/18/2026 03:35:40 PM",
+      "filed": "2026-12-18",
+      "party_one": "",
+      "party_two": "",
+      "node": "DOC308S597",
+      "doc_type": "LNMECH",
+      "cat": "lien",
+      "cat_label": "Mechanic Lien",
+      "clerk_url": "https://erecord.lubbockcounty.gov/recorder/eagleweb/viewDoc.jsp?node=DOC308S597",
+      "owner": "BETENBOUGH HOMES, LLC",
+      "grantee": "HAGOOD BALIE J",
+      "prop_address": "",
+      "prop_city": "",
+      "prop_state": "",
+      "prop_zip": "",
+      "mail_address": "",
+      "mail_city": "",
+      "mail_state": "",
+      "mail_zip": "",
+      "owner_name": "HAGOOD BALIE J",
+      "lienholder": "BETENBOUGH HOMES, LLC",
+      "score": 55,
+      "flags": [
+        "Mechanic lien",
+        "LLC / corp owner",
+        "New this week"
+      ]
+    },
+    {
+      "description": "MECHANICS LIEN",
       "doc_num": "Recording Date12/14/2026 10:57:03 AM",
       "filed": "2026-12-14",
       "party_one": "",
@@ -775,35 +775,6 @@
       "mail_zip": "",
       "owner_name": "SANDOVAL-OVERHOLSER SOUTHWEST LLC",
       "lienholder": "TASCOSA OFFICE MACHINES",
-      "score": 50,
-      "flags": [
-        "Judgment lien",
-        "New this week"
-      ]
-    },
-    {
-      "description": "ABSTRACT OF JUDGMENT",
-      "doc_num": "Recording Date12/18/2026 01:49:58 PM",
-      "filed": "2026-12-18",
-      "party_one": "",
-      "party_two": "",
-      "node": "DOC308S537",
-      "doc_type": "JUD",
-      "cat": "judgment",
-      "cat_label": "Judgment",
-      "clerk_url": "https://erecord.lubbockcounty.gov/recorder/eagleweb/viewDoc.jsp?node=DOC308S537",
-      "owner": "CITY BANK",
-      "grantee": "RENDON RONALD",
-      "prop_address": "2903 94TH ST",
-      "prop_city": "LUBBOCK",
-      "prop_state": "TX",
-      "prop_zip": "79423",
-      "mail_address": "5219 CITY BANK PARKWAY",
-      "mail_city": "LUBBOCK",
-      "mail_state": "TX",
-      "mail_zip": "79407",
-      "owner_name": "RENDON RONALD",
-      "lienholder": "CITY BANK",
       "score": 50,
       "flags": [
         "Judgment lien",
@@ -1648,6 +1619,35 @@
       "score": 45,
       "flags": [
         "Pre-foreclosure",
+        "New this week"
+      ]
+    },
+    {
+      "description": "ABSTRACT OF JUDGMENT",
+      "doc_num": "Recording Date12/18/2026 01:49:58 PM",
+      "filed": "2026-12-18",
+      "party_one": "",
+      "party_two": "",
+      "node": "DOC308S537",
+      "doc_type": "JUD",
+      "cat": "judgment",
+      "cat_label": "Judgment",
+      "clerk_url": "https://erecord.lubbockcounty.gov/recorder/eagleweb/viewDoc.jsp?node=DOC308S537",
+      "owner": "CITY BANK",
+      "grantee": "RENDON RONALD",
+      "prop_address": "",
+      "prop_city": "",
+      "prop_state": "",
+      "prop_zip": "",
+      "mail_address": "",
+      "mail_city": "",
+      "mail_state": "",
+      "mail_zip": "",
+      "owner_name": "RENDON RONALD",
+      "lienholder": "CITY BANK",
+      "score": 45,
+      "flags": [
+        "Judgment lien",
         "New this week"
       ]
     },
