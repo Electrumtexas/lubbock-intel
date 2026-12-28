@@ -1,11 +1,11 @@
 {
-  "fetched_at": "2026-12-27T14:07:18.303708Z",
+  "fetched_at": "2026-12-28T17:24:10.350445Z",
   "source": "Lubbock County Clerk (Tyler Technologies EagleWeb)",
   "date_range": {
-    "start": "2026-12-20",
-    "end": "2026-12-27"
+    "start": "2026-12-21",
+    "end": "2026-12-28"
   },
-  "total": 34,
+  "total": 35,
   "with_address": 6,
   "records": [
     {
@@ -50,16 +50,16 @@
       "cat_label": "Mechanic Lien",
       "clerk_url": "https://erecord.lubbockcounty.gov/recorder/eagleweb/viewDoc.jsp?node=DOC308S842",
       "owner": "PORCHLIGHT INVESTMENTS LLC",
-      "grantee": "BETENBOUGH HOMES LLC",
-      "prop_address": "2018 ABBEVILLE AVE",
-      "prop_city": "WOLFFORTH",
+      "grantee": "LUBBOCK CITY OF",
+      "prop_address": "2700 AMHERST ST",
+      "prop_city": "LUBBOCK",
       "prop_state": "TX",
-      "prop_zip": "79382",
-      "mail_address": "6305 82ND ST",
+      "prop_zip": "79415",
+      "mail_address": "PO BOX 2000",
       "mail_city": "LUBBOCK",
       "mail_state": "TX",
-      "mail_zip": "79424-3681",
-      "owner_name": "BETENBOUGH HOMES LLC",
+      "mail_zip": "79457-0001",
+      "owner_name": "LUBBOCK CITY OF",
       "lienholder": "PORCHLIGHT INVESTMENTS LLC",
       "score": 60,
       "flags": [
@@ -994,6 +994,34 @@
       "mail_zip": "",
       "owner_name": "TEXAS TONY",
       "lienholder": "TEXAS STATE OF",
+      "score": 35,
+      "flags": [
+        "New this week"
+      ]
+    },
+    {
+      "description": "RELEASE OF STATE TAX LIEN",
+      "doc_num": "Recording Date12/28/2026 11:03:24 AM",
+      "filed": "2026-12-28",
+      "party_one": "",
+      "party_two": "",
+      "node": "DOC306S1451",
+      "doc_type": "LN",
+      "cat": "lien",
+      "cat_label": "Lien",
+      "clerk_url": "https://erecord.lubbockcounty.gov/recorder/eagleweb/viewDoc.jsp?node=DOC306S1451",
+      "prop_address": "",
+      "prop_city": "",
+      "prop_state": "",
+      "prop_zip": "",
+      "mail_address": "",
+      "mail_city": "",
+      "mail_state": "",
+      "mail_zip": "",
+      "owner": "",
+      "grantee": "",
+      "owner_name": "",
+      "lienholder": "",
       "score": 35,
       "flags": [
         "New this week"
