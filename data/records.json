@@ -1,9 +1,9 @@
 {
-  "fetched_at": "2027-01-01T15:30:59.011488Z",
+  "fetched_at": "2027-01-02T14:11:34.616842Z",
   "source": "Lubbock County Clerk (Tyler Technologies EagleWeb)",
   "date_range": {
-    "start": "2026-12-25",
-    "end": "2027-01-01"
+    "start": "2026-12-26",
+    "end": "2027-01-02"
   },
   "total": 48,
   "with_address": 28,
